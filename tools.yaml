@@ -1,0 +1,73 @@
+sources:
+  mafioso-kopi-db:
+    kind: postgres
+    host: "${DB_HOST:127.0.0.1}"
+    port: ${DB_PORT:5432}
+    database: "${DB_DATABASE:mafioso-kopi}"
+    user: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:postgres}"
+
+tools:
+  list_tables:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "List all public tables in the database"
+    statement: |
+      SELECT table_name, table_type 
+      FROM information_schema.tables 
+      WHERE table_schema = 'public' 
+      ORDER BY table_name;
+
+  describe_table:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "Get columns, data types, and nullability for a table"
+    parameters:
+      - name: table_name
+        type: string
+        description: "Target table name"
+    statement: |
+      SELECT column_name, data_type, is_nullable, column_default 
+      FROM information_schema.columns 
+      WHERE table_schema = 'public' AND table_name = $1 
+      ORDER BY ordinal_position;
+
+  list_products:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "List available products with category information"
+    statement: |
+      SELECT p.id, p.name AS product_name, c.name AS category_name, p.price, p.is_available
+      FROM products p
+      LEFT JOIN categories c ON p.category_id = c.id
+      ORDER BY p.id DESC;
+
+  list_orders:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "List recent orders with status, total, and type"
+    statement: |
+      SELECT id, order_code, order_type, status, total, payment_status, created_at
+      FROM orders
+      ORDER BY created_at DESC
+      LIMIT 50;
+
+  list_raw_materials:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "List inventory raw materials and suppliers"
+    statement: |
+      SELECT rm.id, rm.name AS material_name, rm.unit, rm.min_stock, s.name AS supplier_name
+      FROM raw_materials rm
+      LEFT JOIN suppliers s ON rm.supplier_id = s.id
+      ORDER BY rm.name;
+
+  execute_read_query:
+    kind: postgres-sql
+    source: mafioso-kopi-db
+    description: "Execute a custom SQL read statement"
+    parameters:
+      - name: query
+        type: string
+        description: "SQL query statement"
+    statement: $1

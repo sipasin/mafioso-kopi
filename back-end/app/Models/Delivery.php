@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Delivery extends Model
+{
+    use HasFactory;
+
+    protected $table = 'deliveries';
+
+    protected $fillable = [
+        'order_id',
+        'delivery_type',
+        'customer_name',
+        'phone',
+        'address',
+        'delivery_fee',
+        'status',
+    ];
+
+    protected $casts = [
+        'delivery_fee' => 'decimal:2',
+    ];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class, 'order_id');
+    }
+}

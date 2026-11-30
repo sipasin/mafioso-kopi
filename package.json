@@ -1,26 +1,17 @@
 {
-  "name": "mafioso-kopi",
-  "version": "0.1.0",
+  "name": "mafioso-kopi-workspace",
+  "version": "1.0.0",
   "private": true,
+  "description": "Mafioso Kopi project workspace",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.3.1",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.1",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "dev": "npm --prefix front-end run dev",
+    "dev:frontend": "npm --prefix front-end run dev",
+    "dev:backend": "npm --prefix back-end run dev",
+    "build": "npm --prefix front-end run build",
+    "build:frontend": "npm --prefix front-end run build",
+    "build:backend": "npm --prefix back-end run build",
+    "start": "npm --prefix front-end run start",
+    "lint": "npm --prefix front-end run lint",
+    "security-check": "node scripts/scan_banned_packages.js"
   }
 }

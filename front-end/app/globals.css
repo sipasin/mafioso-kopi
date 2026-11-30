@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark Mode Default Brand Colors */
+  --brand-bg: #15130A;
+  --brand-lowest: #100E06;
+  --brand-card: #1E1C11;
+  --brand-surface: #222015;
+  --brand-surface-high: #2C2A1F;
+  --brand-surface-highest: #373529;
+
+  --brand-gold: #C9A86A;
+  --brand-gold-light: #E5C281;
+  --brand-gold-dark: #9A7B3E;
+
+  --brand-text-primary: #E8E2D1;
+  --brand-text-secondary: #C4C8C1;
+  --brand-text-muted: #8E928C;
+
+  --brand-border: #444843;
+  --brand-border-gold: rgba(201, 168, 106, 0.35);
+
+  --success: #9FC69E;
+  --success-bg: #1D3A25;
+  --warning: #E5C281;
+  --warning-bg: #493A19;
+  --error: #FFB4AB;
+  --error-bg: #93000A;
+}
+
+/* Light Theme Variables */
+html.light {
+  --brand-bg: #F8F5EE;
+  --brand-lowest: #EDE7DC;
+  --brand-card: #FFFFFF;
+  --brand-surface: #F6F1E8;
+  --brand-surface-high: #F2ECE1;
+  --brand-surface-highest: #E8E0D2;
+
+  --brand-gold: #855B18;
+  --brand-gold-light: #A67C37;
+  --brand-gold-dark: #66430E;
+
+  --brand-text-primary: #14110C;
+  --brand-text-secondary: #38322B;
+  --brand-text-muted: #565045;
+
+  --brand-border: #E3DAC9;
+  --brand-border-gold: rgba(133, 91, 24, 0.35);
+
+  --success: #1B5E20;
+  --success-bg: #E8F5E9;
+  --warning: #855B18;
+  --warning-bg: #FFF3E0;
+  --error: #C62828;
+  --error-bg: #FFEBEE;
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text-primary);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--brand-gold);
+  color: #FFFFFF;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-lowest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-surface-highest);
+  border-radius: 4px;
+  border: 1px solid var(--brand-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-gold);
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-serif), 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), 'Outfit', 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+/* Atmospheric Glow & Glass Accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, var(--brand-gold-light) 0%, var(--brand-gold) 50%, var(--brand-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .gold-gradient-text {
+  background: linear-gradient(135deg, #66430E 0%, #855B18 50%, #A67C37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(201, 168, 106, 0.18);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 45px rgba(201, 168, 106, 0.25);
+}
+
+html.light .gold-glow {
+  box-shadow: 0 0 25px rgba(133, 91, 24, 0.14);
+}
+
+/* ========================================================================= */
+/* Comprehensive Light Mode Overrides for Tailwind Utilities                */
+/* ========================================================================= */
+
+/* 1. Backgrounds */
+html.light .bg-\[\#15130A\],
+html.light .bg-\[\#15130a\],
+html.light .bg-\[\#15130A\]\/95,
+html.light .bg-\[\#15130A\]\/90,
+html.light .bg-\[\#15130A\]\/80,
+html.light .bg-\[\#15130a\]\/95,
+html.light .bg-\[\#15130a\]\/90 {
+  background-color: #F8F5EE !important;
+}
+
+html.light .bg-\[\#100E06\],
+html.light .bg-\[\#100e06\],
+html.light .bg-\[\#100E06\]\/90,
+html.light .bg-\[\#100e06\]\/90 {
+  background-color: #EDE7DC !important;
+}
+
+html.light .bg-\[\#1E1C11\],
+html.light .bg-\[\#1e1c11\],
+html.light .bg-\[\#1E1C11\]\/95,
+html.light .bg-\[\#1e1c11\]\/95 {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#2C2A1F\],
+html.light .bg-\[\#2c2a1f\],
+html.light .bg-\[\#2C2A1F\]\/60 {
+  background-color: #F2ECE1 !important;
+}
+
+html.light .bg-\[\#222015\],
+html.light .bg-\[\#222015\] {
+  background-color: #F6F1E8 !important;
+}
+
+html.light .bg-\[\#1A180E\],
+html.light .bg-\[\#1a180e\] {
+  background-color: #FAF7F0 !important;
+}
+
+html.light .bg-\[\#373529\],
+html.light .bg-\[\#373529\] {
+  background-color: #E8E0D2 !important;
+}
+
+html.light .bg-\[\#2B1D14\],
+html.light .bg-\[\#2b1d14\] {
+  background-color: #EFE7DE !important;
+}
+
+html.light .bg-\[\#2B1D14\]\/30 {
+  background-color: rgba(133, 91, 24, 0.06) !important;
+}
+
+html.light .bg-\[\#141D16\],
+html.light .bg-\[\#141d16\] {
+  background-color: #E8F0E9 !important;
+}
+
+/* 2. Gradient Stops & Linear Backgrounds */
+html.light .from-\[\#100E06\],
+html.light .from-\[\#100e06\] {
+  --tw-gradient-from: #EDE7DC !important;
+  --tw-gradient-to: rgb(237 231 220 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.light .via-\[\#15130A\],
+html.light .via-\[\#15130a\] {
+  --tw-gradient-to: rgb(248 245 238 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #F8F5EE, var(--tw-gradient-to) !important;
+}
+
+html.light .to-\[\#1E1C11\],
+html.light .to-\[\#1e1c11\] {
+  --tw-gradient-to: #FFFFFF !important;
+}
+
+html.light .from-\[\#2C2A1F\],
+html.light .from-\[\#2c2a1f\] {
+  --tw-gradient-from: #F2ECE1 !important;
+  --tw-gradient-to: rgb(242 236 225 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.light .to-\[\#15130A\],
+html.light .to-\[\#15130a\] {
+  --tw-gradient-to: #F8F5EE !important;
+}
+
+html.light .from-\[\#1E1C11\],
+html.light .from-\[\#1e1c11\] {
+  --tw-gradient-from: #FFFFFF !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.light .via-\[\#222015\],
+html.light .via-\[\#222015\] {
+  --tw-gradient-to: rgb(246 241 232 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #F6F1E8, var(--tw-gradient-to) !important;
+}
+
+html.light .from-\[\#222015\],
+html.light .from-\[\#222015\] {
+  --tw-gradient-from: #F6F1E8 !important;
+  --tw-gradient-to: rgb(246 241 232 / 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.light .to-\[\#2B1D14\],
+html.light .to-\[\#2b1d14\] {
+  --tw-gradient-to: #EFE7DE !important;
+}
+
+/* 3. Typography & Text Colors */
+html.light .text-\[\#E8E2D1\],
+html.light .text-\[\#e8e2d1\] {
+  color: #14110C !important;
+}
+
+html.light .text-\[\#C4C8C1\],
+html.light .text-\[\#c4c8c1\] {
+  color: #38322B !important;
+}
+
+html.light .text-\[\#8E928C\],
+html.light .text-\[\#8e928c\] {
+  color: #565045 !important;
+}
+
+html.light .text-\[\#BFC9BE\] {
+  color: #38322B !important;
+}
+
+html.light .text-\[\#C9A86A\],
+html.light .text-\[\#c9a86a\] {
+  color: #855B18 !important;
+}
+
+html.light .text-\[\#E5C281\],
+html.light .text-\[\#e5c281\] {
+  color: #855B18 !important;
+}
+
+/* Text on gold background buttons remains rich dark espresso for crisp contrast */
+html.light .bg-\[\#C9A86A\] .text-\[\#100E06\],
+html.light .bg-\[\#C9A86A\].text-\[\#100E06\],
+html.light a.bg-\[\#C9A86A\],
+html.light button.bg-\[\#C9A86A\] {
+  color: #100E06 !important;
+}
+
+html.light .text-\[\#100E06\] {
+  color: #100E06 !important;
+}
+
+html.light .text-\[\#15130A\] {
+  color: #14110C !important;
+}
+
+/* 4. Process Badges & Status Indicators in Light Mode */
+html.light .bg-\[\#1E3A2F\] {
+  background-color: #E8F5E9 !important;
+}
+html.light .text-\[\#9FC69E\] {
+  color: #1B5E20 !important;
+}
+html.light .border-\[\#305943\] {
+  border-color: #A5D6A7 !important;
+}
+
+html.light .bg-\[\#432A1C\] {
+  background-color: #FFF3E0 !important;
+}
+html.light .border-\[\#66432E\] {
+  border-color: #FFCC80 !important;
+}
+
+html.light .bg-\[\#4D3817\] {
+  background-color: #FFF8E1 !important;
+}
+html.light .text-\[\#F3E5C8\] {
+  color: #7D5C24 !important;
+}
+html.light .border-\[\#735424\] {
+  border-color: #FFE082 !important;
+}
+
+html.light .bg-\[\#3A1E2F\] {
+  background-color: #FCE4EC !important;
+}
+html.light .text-\[\#F2B6D6\] {
+  color: #880E4F !important;
+}
+html.light .border-\[\#5E304C\] {
+  border-color: #F48FB1 !important;
+}
+
+html.light .bg-\[\#293241\] {
+  background-color: #E3F2FD !important;
+}
+html.light .text-\[\#B6C6F2\] {
+  color: #0D47A1 !important;
+}
+html.light .border-\[\#3D4C66\] {
+  border-color: #90CAF9 !important;
+}
+
+html.light .bg-\[\#1D3A25\] {
+  background-color: #E8F5E9 !important;
+}
+html.light .bg-\[\#493A19\] {
+  background-color: #FFF3E0 !important;
+}
+
+/* 5. Borders & Dividers */
+html.light .border-\[\#444843\],
+html.light .border-\[\#444843\]\/80,
+html.light .border-\[\#444843\]\/70,
+html.light .border-\[\#444843\]\/60,
+html.light .border-\[\#444843\]\/50,
+html.light .border-\[\#444843\]\/40,
+html.light .border-\[\#444843\]\/30,
+html.light .border-\[\#444843\]\/20 {
+  border-color: #E3DAC9 !important;
+}
+
+html.light .border-\[\#C9A86A\]\/30,
+html.light .border-\[\#C9A86A\]\/40,
+html.light .border-\[\#C9A86A\]\/50,
+html.light .border-\[\#C9A86A\]\/60,
+html.light .border-\[\#C9A86A\]\/70 {
+  border-color: rgba(133, 91, 24, 0.35) !important;
+}
+
+html.light .divide-\[\#444843\],
+html.light .divide-\[\#444843\]\/40 {
+  border-color: #E3DAC9 !important;
+}
+
+/* 6. Form Elements */
+html.light input,
+html.light textarea,
+html.light select {
+  background-color: #FFFFFF !important;
+  color: #14110C !important;
+  border-color: #E3DAC9 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #8C8477 !important;
+}
+
+/* 7. Shadows */
+html.light .shadow-xl,
+html.light .shadow-2xl {
+  box-shadow: 0 10px 30px rgba(70, 50, 20, 0.08) !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Safe area padding for modern mobile devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
